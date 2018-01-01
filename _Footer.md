@@ -1,8 +1,8 @@
-&copy; 2017, Steve the Dev - https://github.com/stevethedev/regent
-
 [![Build Status][build-status-image]][build-status-url]
 [![Codacy Badge][codacy-image]][codacy-url]
 [![Codacy Coverage][coverage-image]][coverage-url]
+
+&copy; 2017, Steve the Dev - https://github.com/stevethedev/regent
 
 [build-status-image]: https://travis-ci.org/stevethedev/regent.svg?branch=master
 [build-status-url]: https://travis-ci.org/stevethedev/regent
