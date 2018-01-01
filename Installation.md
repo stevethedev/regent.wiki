@@ -155,7 +155,35 @@ module.exports.HttpConfig = {
  |
  */
 module.exports.LoggerConfig = {
-    logLevel: 5,
+    catchErrors: true,
+    logLevel   : 5,
+};
+
+
+/*
+ |------------------------------------------------------------------------------
+ | Database Configuration
+ |------------------------------------------------------------------------------
+ |
+ | Database Configuration tells the Regent Core where and how to connect to
+ | databases, and which database engine to use.
+ |
+ */
+module.exports.database: {
+    // 'PostgreSQL', 'MySQL'
+    driver: 'PostgreSQL',
+
+    // Whether this DB should be considered "enabled" or "disabled" on boot
+    enabled: true,
+
+    // DB Options
+    options: {},
+
+    // Read-specific overrides (if any)
+    read: {},
+
+    // Write-specific overrides (if any)
+    write: {},
 };
 ```
 
