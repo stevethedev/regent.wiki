@@ -8,7 +8,7 @@ load from the "views" directory. The second parameter is a dictionary object;
 the keys of which will be made available within the template as top-level 
 variables. Both methods are identical
 
-# HTTP Response Templates
+## HTTP Response Templates
 
 To run a template in the HTTP Response class, invoke the `render()` method.
 Since the HTTP Response object is also available on the HTTP Controller class
@@ -28,7 +28,7 @@ router.get('hello-world', (request, response) => {
 });
 ```
 
-# Controller Templates
+## Controller Templates
 
 The Regent Controller class includes a shorthand for sending templates back to
 the user. Within any Controller class that derives from the Regent Controllers,

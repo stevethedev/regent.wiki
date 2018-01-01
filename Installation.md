@@ -1,12 +1,9 @@
-# Server Requirements
-[Server Requirements]: #server-requirements
-
 There are a few requirements that a server must meet in order to run Regent:
 
 * Node.js v8.9.0 or greater
 * The current version of NPM
 
-# Installing Regent
+## Installing Regent
 [Installing Regent]: #installing-regent
 
 Currently, Regent is under active development, and is not available as a normal
@@ -17,7 +14,7 @@ at the repository:
 $ npm install https://github.com/stevethedev/regent.git
 ```
 
-## Clone the Git Repository
+### Clone the Git Repository
 [Cloning the Git Repository]: #installing-regent-git
 
 If you are an advanced user, you can install Regent by cloning the Git 
@@ -32,7 +29,7 @@ $ cd regent
 $ npm install
 ```
 
-# Configuration
+## Configuration
 [Configuration]: #configuration
 
 There are two configuration objects that need to be passed into Regent. If you
@@ -50,7 +47,7 @@ configuration from system configuration, and helps to avoid conflicts between
 development environments. It also allows Regent to use some sensible default
 values, and to interact with your code more effectively.
 
-## Regent System Configuration
+### Regent System Configuration
 [Regent System Configuration]: #configuration-system
 
 The basic Regent System Configuration file is used to set configuration options
@@ -162,7 +159,7 @@ module.exports.LoggerConfig = {
 };
 ```
 
-# Application Configuration
+## Application Configuration
 [Application Configuration]: #configuration-application
 
 Regent Applications will likely have some custom configuration that affects the

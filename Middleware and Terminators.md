@@ -33,7 +33,7 @@ module.exports = MiddlewareHelloWorld;
 
 ```
 
-# Middleware
+## Middleware
 [Middleware]: #middleware
 
 Middleware specifically focuses on executing code before Regent executes the
@@ -44,7 +44,7 @@ middleware package could be associated with any authenticated route to prevent
 unauthorized access without needing to directly embed the code in every 
 individual endpoint.
 
-# Terminator
+## Terminator
 [Terminator]: #terminator
 
 Terminators specifically focus on executing code after Regent returns an HTTP
