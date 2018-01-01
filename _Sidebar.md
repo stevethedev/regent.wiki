@@ -1,0 +1,6 @@
+1. [Server Requirements]
+1. [Installing Regent]
+1.1. [Cloning the Git Repository]
+1. [Configuration]
+1.1. [Regent System Configuration]
+1.1. [Application Configuration]
