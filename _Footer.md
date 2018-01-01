@@ -1,0 +1,1 @@
+&copy; 2017, Steve the Dev - https://github.com/stevethedev/regent
