@@ -26,8 +26,14 @@ instantiating Regent.
 ### Database Configuration
 
 ```javascript
-{
+module.exports.Database = {
     driver: 'PostgreSQL',
+    enabled: true,
+    options: {
+        database: 'regent',
+        password: 'regent',
+        username: 'regent',
+    },
 }
 ```
 
@@ -37,7 +43,7 @@ instantiating Regent.
 Some configuration defaults apply to all databases:
 
 ```javascript
-{
+module.exports.Database.options = {
     // The name of the database to access
     database: null,
 
@@ -73,7 +79,7 @@ To activate the MariaDB/MySQL driver, set the [System Configuration]'s
 `Database.driver = 'PostgreSQL'`. These are the default MariaDB/MySQL options:
 
 ```javascript
-{
+module.exports.Database.options = {
     // The character set (or collation) to use
     charset: 'utf8',
 
@@ -88,7 +94,7 @@ To activate the PostgreSQL driver, set the [System Configuration]'s
 `Database.driver = 'PostgreSQL'`. These are the default PostgreSQL options:
 
 ```javascript
-{
+module.exports.Database.options = {
     // The minimum number of connections to keep alive
     minClients: 0,
 
