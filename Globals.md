@@ -1,6 +1,3 @@
-## Global Functions
-[Global Functions]: #global-functions
-
 In general, Regent avoids polluting the global namespace. However, there are a
 few exceptions to this rule.
 
