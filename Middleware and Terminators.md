@@ -1,6 +1,3 @@
-## Middleware and Terminators
-[Middleware and Terminators]: #middleware-and-terminators
-
 Middleware and Terminators are mechanisms for interacting with HTTP requests in
 ways that are not directly applicable to any individual endpoint. Middleware
 intercepts an HTTP request and injected after the HTTP request is recognized,
@@ -36,7 +33,7 @@ module.exports = MiddlewareHelloWorld;
 
 ```
 
-### Middleware
+# Middleware
 [Middleware]: #middleware
 
 Middleware specifically focuses on executing code before Regent executes the
@@ -47,7 +44,7 @@ middleware package could be associated with any authenticated route to prevent
 unauthorized access without needing to directly embed the code in every 
 individual endpoint.
 
-### Terminator
+# Terminator
 [Terminator]: #terminator
 
 Terminators specifically focus on executing code after Regent returns an HTTP

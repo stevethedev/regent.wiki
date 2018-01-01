@@ -8,7 +8,7 @@ a simple yet full-featured platform for application development. Regent takes
 care of the tedium of configuration, routing, caching, and all the other
 low-level tasks so you can focus on the fun parts: creating great applications.
 
-## License
+# License
 [License]: #license
 
 The Regent framework is an open-source software licensed under the 

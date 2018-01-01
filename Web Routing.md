@@ -1,18 +1,15 @@
-## Web Routing
-[Web Routing]: #web-routing
-
 Regent uses Web Routes to define how to respond to HTTP Requests.
 
 1. [Registering Routes]
-1.1. [Basic Routing]
-1.1. [Wildcard Routing]
-1.1. [Controller Routing]
+    1. [Basic Routing]
+    1. [Wildcard Routing]
+    1. [Controller Routing]
 1. [Route Parameters]
-1.1. [Required Parameters]
-1.1. [Optional Parameters]
-1.1. [Parameter Constraints]
+    1. [Required Parameters]
+    1. [Optional Parameters]
+    1. [Parameter Constraints]
 
-### Registering Routes
+# Registering Routes
 [Registering Routes]: #register-routes
 
 Regent's Web Routes are defined in the ```/app/routes/web.js``` file. When 
@@ -27,7 +24,7 @@ function loadWebRoutes(router)
 }
 ```
 
-#### Basic Routing
+## Basic Routing
 [Basic Routing]: #register-routes-basic
 
 [HTTP Verbs]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods
@@ -56,7 +53,7 @@ function loadWebRoutes(router)
 }
 ```
 
-#### Wildcard Routing
+## Wildcard Routing
 [Wildcard Routing]: #register-routes-wildcard
 
 Regent's HTTP Router provides two wildcard routing methods, which allow a 
@@ -73,7 +70,7 @@ function loadWebRoutes(router)
 }
 ```
 
-#### Controller Routing
+## Controller Routing
 [Controller Routing]: #register-routes-controller
 
 Regent's HTTP Router provides a ```resource()``` method to allow routing to an
@@ -104,7 +101,7 @@ function loadWebRoutes(router)
 | PUT    | `/uri/{id}`      | replace | uri.replace |
 | DELETE | `/uri/{id}`      | destroy | uri.destroy |
 
-### Route Parameters
+# Route Parameters
 [Route Parameters]: #route-parameters
 
 It is a common practice in web-based systems to pass variables through a URI.
@@ -115,7 +112,7 @@ and passed as the third parameter to the callback function.
 
 [Map]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
 
-#### Required Parameters
+## Required Parameters
 [Required Parameters]: #route-parameters-required
 
 Usually, you will want a route parameter to be explicitly defined in the HTTP
@@ -128,7 +125,7 @@ router.get('user/{id}', (request, response, { variables }) => {
 });
 ```
 
-#### Optional Parameters
+## Optional Parameters
 [Optional Parameters]: #route-parameters-optional
 
 It is also possible that you want to match on a URI segment if one is provided,
@@ -146,7 +143,7 @@ router.get('user/{userId}/{friendId?}', (request, response, { variables }) => {
 });
 ```
 
-#### Parameter Constraints
+## Parameter Constraints
 [Parameter Constraints]: #route-parameters-constraints
 
 Your application may require some constraints to be placed on URI parameters

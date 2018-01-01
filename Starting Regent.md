@@ -1,6 +1,3 @@
-## Starting Regent
-[Starting Regent]: #starting-regent
-
 There are two default methods for launching Regent: as a background service in 
 a terminal, or as a process in a terminal.
 

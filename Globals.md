@@ -5,7 +5,7 @@ few exceptions to this rule.
 1. [Require]
 1. [Reload]
 
-### Resolve
+# Resolve
 [Resolve]: #resolve
 
 Regent creates a handful of ```resolve()``` functions to determine the path to
@@ -17,7 +17,7 @@ other files in the system without loading those files as modules.
 4. ```resolvePub()```, which reads from the /storage/pub folder (Public)
 5. ```resolveView()```, which reads from the /storage/view folder (Templates)
 
-### Require
+# Require
 [Require]: #require
 
 Regent creates three variants of the ```require()``` function and binds them to
@@ -31,7 +31,7 @@ These three functions provide a concise technique for accessing these folders
 from any file without needing to be aware of where the current file exists
 within the system.
 
-### Reload
+# Reload
 [Reload]: #reload
 
 Regent provides a set of convenience functions to remove a file from the module
