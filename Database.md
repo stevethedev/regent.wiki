@@ -48,7 +48,7 @@ Database connections are configured in the [System Configuration] when
 instantiating Regent.
 
 ### Database Configuration
-[Database Configuration]: #database-configuration
+[Database Configuration]: #configuration_database-configuration
 
 Regent supports three basic configurations for reading and writing to/from the
 database, depending on how the "read", "write", and "options" fields are set.
@@ -90,10 +90,10 @@ module.exports.Database = {
 ```
 
 ### Configuration Options
-[Configuration Options]: #configuration-options
+[Configuration Options]: #configuration_configuration-options
 
 #### Basic Configuration Options
-[Basic Configuration Options]: #basic-configuration-options
+[Basic Configuration Options]: #configuration_configuration-options_basic-configuration-options
 
 Some configuration defaults apply to all databases:
 
@@ -129,7 +129,7 @@ module.exports.Database.options = {
 ```
 
 #### MariaDB/MySQL Options
-[MariaDB/MySQL Options]: #mariadb-mysql-options
+[MariaDB/MySQL Options]: #configuration_configuration-options_mariadb-mysql-options
 
 To activate the MariaDB/MySQL driver, set the [System Configuration]'s
 `Database.driver = 'PostgreSQL'`. These are the default MariaDB/MySQL options:
@@ -145,7 +145,7 @@ module.exports.Database.options = {
 ```
 
 #### PostgreSQL Options
-[PostgreSQL Options]: #postgresql-options
+[PostgreSQL Options]: #configuration_configuration-options_postgresql-options
 
 To activate the PostgreSQL driver, set the [System Configuration]'s
 `Database.driver = 'PostgreSQL'`. These are the default PostgreSQL options:
@@ -184,7 +184,7 @@ regent.db('postgres').read('my_table').get();
 ```
 
 ### Running Raw SQL Queries
-[Running Raw SQL Queries]: #running-raw-sql-queries
+[Running Raw SQL Queries]: #connections_running-raw-sql-queries
 
 Once a database configuration is complete, then queries may be run from that
 connection. For example:
@@ -226,7 +226,7 @@ should be used.
 ```
 
 #### Running an INSERT Statement
-[Running an INSERT Statement]: #insert-statements
+[Running an INSERT Statement]: #connections_running-raw-sql-queries_running-an-insert-statement
 
 To execute a SQL ```INSERT``` statement, you may use the ```insert()``` method.
 This method implies a *write* connection, and returns a boolean to indicate
@@ -240,7 +240,7 @@ regent.db().insert(
 ```
 
 #### Running an UPDATE Statement
-[Running an UPDATE Statement]: #update-statement
+[Running an UPDATE Statement]: #connections_running-raw-sql-queries_running-an-update-statement
 
 To execute a SQL ```UPDATE``` statement, you may use the ```update()``` method.
 This method implies a *write* connection, and returns an integer indicating the
@@ -254,7 +254,7 @@ regent.db().update(
 ```
 
 #### Running a DELETE Statement
-[Running a DELETE Statement]: #delete-statement
+[Running a DELETE Statement]: #connections_running-raw-sql-queries_running-a-delete-statement
 
 To execute a SQL ```DELETE``` statement, you may use the ```delete()``` method.
 This method implies a *write* connection, and returns an integer indicating the
@@ -268,7 +268,7 @@ regent.db().delete(
 ```
 
 #### Running a SELECT Statement
-[Running a SELECT Statement]: #select-statement
+[Running a SELECT Statement]: #connections_running-raw-sql-queries_running-a-select-statement
 
 To execute a SQL ```SELECT``` statement, you may use the ```select()``` method.
 This method implies a *read* connection, and returns a [Regent Collection] of
@@ -282,7 +282,7 @@ regent.db().select(
 ```
 
 #### Running a General Statement
-[Running a General Statement]: #general-statement
+[Running a General Statement]: #connections_running-raw-sql-queries_running-a-general-statement
 
 To execute a generic SQL Statement, you may use the ```statement()``` method.
 This method implies a *write* connection, and returns no value.
@@ -292,7 +292,7 @@ regent.db().statement('drop table users');
 ```
 
 ### Transactions
-[Transactions]: #transactions
+[Transactions]: #connections_transactions
 
 In SQL Databases, Transactions are a technique for grouping many queries
 together as a single entity. Currently, Regent does not provide special support
@@ -304,7 +304,7 @@ for transactions; but specialized support is a planned feature.
 The Database instance emits several events through the parent Regent instance.
 
 ### Client Acquisition
-[Client Acquisition]: #client-acquisition
+[Client Acquisition]: #database-events_client-acquisition
 
 When a new database client is acquired, the `db-acquire` event is emitted.
 
@@ -326,7 +326,7 @@ regent.getEmitter().on('db-remove', (connection, client) => {
 ```
 
 ### Client Connection
-[Client Connection]: #client-connection
+[Client Connection]: #database-events_client-connection
 
 When a database client connects to the database, the `db-connect` event is
 emitted.
@@ -357,7 +357,7 @@ regent.getEmitter().on('db-connect-fail', (error, connection) => {
 ```
 
 ### Client Disconnection
-[Client Disconnection]: #client-disconnection
+[Client Disconnection]: #database-events_client-disconnection
 
 When a database client disconnects from the database, the `db-disconnect` event
 is emitted.
@@ -388,7 +388,7 @@ regent.getEmitter().on('db-disconnect-fail', (error, connection) => {
 ```
 
 ### Client Error
-[Client Error]: #client-error
+[Client Error]: #database-events_client-error
 
 When an error occurs within the database, the `db-error` event is emitted.
 
@@ -401,7 +401,7 @@ regent.getEmitter().on('db-error', (error, connection, client) => {
 ```
 
 ### Query Listeners
-[Query Listeners]: #query-listeners
+[Query Listeners]: #database-events_query-listeners
 
 When a query is executed, the `db-query-before` event is triggered immediately
 before the query execution, and the `db-query-after` event is triggered
