@@ -173,9 +173,6 @@ module.exports.database: {
     // 'PostgreSQL', 'MySQL'
     driver: 'PostgreSQL',
 
-    // Whether this DB should be considered "enabled" or "disabled" on boot
-    enabled: true,
-
     // DB Options
     options: {},
 
@@ -230,6 +227,21 @@ module.exports = {
 
         // Override the Templating Engine
         TemplateManager: require('./my-template-manager'),
+    },
+
+    /*
+     |--------------------------------------------------------------------------
+     | Database Configuration
+     |--------------------------------------------------------------------------
+     |
+     | This section is used to identify which database connection, defined in
+     | the System Configuration, should be used when communicating with the
+     | database layer. Note that databases may be directly referenced in
+     | the code by passing it to Regent::connection(<name>) function.
+     |
+     */
+    database: {
+        connection: 'postgres',
     },
 
     /*
