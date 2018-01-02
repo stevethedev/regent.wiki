@@ -7,3 +7,4 @@
 1. [Templates](Templates)
 1. [Database](Database)
 1. [Data Structures](Data Structures)
+    1. [Query Builder](Query Builder)
