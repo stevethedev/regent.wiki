@@ -16,6 +16,7 @@ database abstraction tools to make handling the database easier.
         1. [Running a DELETE Statement]
         1. [Running a SELECT Statement]
         1. [Running a General Statement]
+    1. [Transactions]
 1. [Database Events]
     1. [Client Acquisition]
     1. [Client Connection]
@@ -281,6 +282,8 @@ regent.db().select(
 ```
 
 #### Running a General Statement
+[Running a General Statement]: #general-statement
+
 To execute a generic SQL Statement, you may use the ```statement()``` method.
 This method implies a *write* connection, and returns no value.
 
