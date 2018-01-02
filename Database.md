@@ -1,3 +1,5 @@
+[Issue #79](/stevethedev/regent/issues/79)
+
 Modern websites and applications almost always need some kind of database to
 function. Regent recognizes this as a need, and so provides a set of integrated
 database abstraction tools to make handling the database easier.
@@ -172,7 +174,7 @@ a Regent instance:
 
 ```javascript
 // On the default connection: "SELECT * FROM my_table"
-regent.db().read('my_table').get();
+regent.db().select('select * from my_table');
 ```
 
 Specific database instances can be accessed using the `connection()` method
@@ -180,7 +182,7 @@ with a parameter:
 
 ```javascript
 // On the "postgres" connection: "SELECT * FROM my_table"
-regent.db('postgres').read('my_table').get();
+regent.db('postgres').select('select * from my_table');
 ```
 
 ### Running Raw SQL Queries
@@ -195,8 +197,7 @@ const HttpController = requireApp('http/controller');
 class UserController extends HttpController {
     async index() {
         const users = await this.getRegent().db().select(
-            // {0} will be interpreted and converted to the db-specific format
-            'select * from users where active = {0}',
+            'select * from users where active = ?',
             [ true ]
         );
         return this.view('users.njk', { users });
@@ -234,7 +235,7 @@ success or failure.
 
 ```javascript
 regent.db().insert(
-    'insert into users (id, name) values ({0}, {1})',
+    'insert into users (id, name) values (?, ?)',
     [ 1, 'Steve' ],
 );
 ```
@@ -248,8 +249,8 @@ number of records updated.
 
 ```javascript
 regent.db().update(
-    'update users set name = {1} where id = {0}',
-    [ 5, 'Jena' ],
+    'update users set name = ? where id = ?',
+    [ 'Jena', 5 ],
 );
 ```
 
@@ -262,7 +263,7 @@ number of records removed.
 
 ```javascript
 regent.db().delete(
-    'delete from users where id IN ({0}, {1}, {2})',
+    'delete from users where id IN (?, ?, ?)',
     [ 3, 5, 7 ],
 );
 ```
@@ -276,7 +277,7 @@ This method implies a *read* connection, and returns a [Regent Collection] of
 
 ```javascript
 regent.db().select(
-    'select * from users where id IN ({0}, {1}, {2})',
+    'select * from users where id IN (?, ?, ?)',
     [ 3, 5, 7 ],
 );
 ```
@@ -426,7 +427,7 @@ regent.getEmitter().on('db-query-after', (rows) => {
 ## Record
 
 [Application Configuration]: Installation#configuration-application
-[Regent Collection]: Data%20Structures#regentcollection
+[Regent Collection]: Data%20Structures#regent-collection
 [System Configuration]: Installation#configuration-system
 [mysql]: https://github.com/mysqljs/mysql
 [node-postgres]: https://github.com/brianc/node-postgres
