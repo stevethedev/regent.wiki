@@ -6,5 +6,5 @@
 1. [Middleware and Terminators](/stevethedev/regent/wiki/Middleware-and-Terminators)
 1. [Templates](/stevethedev/regent/wiki/Templates)
 1. [Database](/stevethedev/regent/wiki/Database)
-    1. [Query Builder](/stevethedev/regent/wiki/Database/Query-Builder)
+    1. [Query Builder](/stevethedev/regent/wiki/Query-Builder)
 1. [Data Structures](/stevethedev/regent/wiki/Data-Structures)
