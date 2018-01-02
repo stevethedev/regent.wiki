@@ -202,7 +202,7 @@ of Record objects. Records are a basic interface used to communicate with the
 database. In order to pull content from the record, the `attribute()` method
 should be used.
 
-```nunjucks
+```
 <h1>Users</h1>
 <ul>
 {% for user in users %}
