@@ -298,6 +298,8 @@ In SQL Databases, Transactions are a technique for grouping many queries
 together as a single entity. Currently, Regent does not provide special support
 for transactions; but specialized support is a planned feature.
 
+To track this issue, see [Regent-77](/stevethedev/regent/issues/77)
+
 ## Database Events
 [Database Events]: #database-events
 
