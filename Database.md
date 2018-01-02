@@ -422,10 +422,6 @@ regent.getEmitter().on('db-query-after', (rows) => {
 });
 ```
 
-## Query Builder
-
-## Record
-
 [Application Configuration]: Installation#configuration-application
 [Regent Collection]: Data%20Structures#regent-collection
 [System Configuration]: Installation#configuration-system
