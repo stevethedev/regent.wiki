@@ -13,7 +13,7 @@ that does not allow this paradigm.
     1. [Retrieve One Row]
     1. [Retrieve One Column]
     1. [Retrieve One Value]
-1. [Chunk Results]
+1. [Throttling Results]
     1. [Chunking]
     1. [Iterating]
 1. [Aggregates]
