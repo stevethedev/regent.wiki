@@ -212,8 +212,8 @@ array of values to pass into the database.
 
 The results of the `select()` method will always return a [Regent Collection]
 of Record objects. Records are a basic interface used to communicate with the
-database. In order to pull content from the record, the `attribute()` method
-should be used.
+database. In order to pull content from the record, the ```getAttribute()```
+method should be used.
 
 ```django
 <h1>Users</h1>
