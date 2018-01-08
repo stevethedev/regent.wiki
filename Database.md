@@ -6,6 +6,7 @@ database abstraction tools to make handling the database easier.
 
 1. [Getting Started]
 1. [Configuration]
+    1. [Application Configuration Options]
     1. [Database Configuration]
     1. [Configuration Options]
         1. [Basic Configuration Options]
