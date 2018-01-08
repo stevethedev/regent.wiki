@@ -169,7 +169,7 @@ module.exports.LoggerConfig = {
  | databases, and which database engine to use.
  |
  */
-module.exports.Database: {
+module.exports.Database = {
     dbName: {
         // 'PostgreSQL', 'MySQL'
         driver: 'PostgreSQL',
