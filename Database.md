@@ -54,7 +54,7 @@ instantiating Regent.
 [Application Configuration Options]: #configuration_application-configuration-options
 
 A database connection can be defined in the [Application Configuration], under
-```database.connection```. This value should correspond to a definition in the
+```database.default```. This value should correspond to a definition in the
 system configuration file, under ```Database```.
 
 ```javascript
@@ -78,12 +78,12 @@ Regent supports three basic configurations for reading and writing to/from the
 database, depending on how the "read", "write", and "options" fields are set.
 
 1. **Simple Connections** &mdash; where all queries are to the same database, 
-    can be used when only one database exists. Omit the `Database.read` and
-    `Database.write` configuration properties to use a simple connection.
+    can be used when only one database exists. Omit the `read` and `write`
+    configuration properties to use a simple connection.
 2. **Read/Write Connections** &mdash; where SELECT statements are routed to the 
     Read Connection and INSERT, UPDATE, and DELETE statements are routed to the
-    Write Connection &mdash; uses the `Database.read` and `Database.write`
-    objects to differentiate between the connections (see below).
+    Write Connection &mdash; uses the `read` and `write` objects to differentiate
+    between the connections (see below).
 3. **Hybrid Connections** &mdash; which follow the Read/Write paradigm, but 
     which only use one database &mdash; can be used to place a special
     restriction on Read and Write queries.
@@ -122,7 +122,7 @@ module.exports.Database = {
 Some configuration defaults apply to all databases:
 
 ```javascript
-module.exports.Database.options = {
+options = {
     // The name of the database to access
     database: null,
 
@@ -159,7 +159,7 @@ To activate the MariaDB/MySQL driver, set the [System Configuration]'s
 `Database.driver = 'PostgreSQL'`. These are the default MariaDB/MySQL options:
 
 ```javascript
-module.exports.Database.options = {
+options = {
     // The character set (or collation) to use
     charset: 'utf8',
 
@@ -175,7 +175,7 @@ To activate the PostgreSQL driver, set the [System Configuration]'s
 `Database.driver = 'PostgreSQL'`. These are the default PostgreSQL options:
 
 ```javascript
-module.exports.Database.options = {
+options = {
     // The minimum number of connections to keep alive
     minClients: 0,
 
@@ -196,7 +196,7 @@ Regent instance:
 
 ```javascript
 // On the default connection: "SELECT * FROM my_table"
-regent.db().select('select * from my_table');
+regent.getDb().select('select * from my_table');
 ```
 
 Specific database instances can be accessed using the `connection()` method
@@ -218,7 +218,7 @@ const HttpController = requireApp('http/controller');
 
 class UserController extends HttpController {
     async index() {
-        const users = await this.getRegent().db().select(
+        const users = await this.getRegent().getDb().select(
             'select * from users where active = ?',
             [ true ]
         );
@@ -256,7 +256,7 @@ This method implies a *write* connection, and returns a boolean to indicate
 success or failure.
 
 ```javascript
-regent.db().insert(
+regent.getDb().insert(
     'insert into users (id, name) values (?, ?)',
     [ 1, 'Steve' ],
 );
@@ -270,7 +270,7 @@ This method implies a *write* connection, and returns an integer indicating the
 number of records updated.
 
 ```javascript
-regent.db().update(
+regent.getDb().update(
     'update users set name = ? where id = ?',
     [ 'Jena', 5 ],
 );
@@ -284,7 +284,7 @@ This method implies a *write* connection, and returns an integer indicating the
 number of records removed.
 
 ```javascript
-regent.db().delete(
+regent.getDb().delete(
     'delete from users where id IN (?, ?, ?)',
     [ 3, 5, 7 ],
 );
@@ -298,7 +298,7 @@ This method implies a *read* connection, and returns a [Regent Collection] of
 [Record] objects representing the selected records.
 
 ```javascript
-regent.db().select(
+regent.getDb().select(
     'select * from users where id IN (?, ?, ?)',
     [ 3, 5, 7 ],
 );
@@ -311,7 +311,7 @@ To execute a generic SQL Statement, you may use the ```statement()``` method.
 This method implies a *write* connection, and returns no value.
 
 ```javascript
-regent.db().statement('drop table users');
+regent.getDb().statement('drop table users');
 ```
 
 ### Transactions
