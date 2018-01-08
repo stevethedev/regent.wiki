@@ -49,6 +49,20 @@ tested on the above platforms.
 Database connections are configured in the [System Configuration] when
 instantiating Regent.
 
+### Application Configuration Options
+[Application Configuration Options]: #configuration_application-configuration-options
+
+A database connection can be defined in the [Application Configuration], under
+```database.connection```. This value should correspond to a definition in the
+system configuration file, under ```Database```.
+
+```javascript
+module.exports.database = {
+    connection: 'default-connection',
+};
+```
+
+
 ### Database Configuration
 [Database Configuration]: #configuration_database-configuration
 
@@ -168,9 +182,9 @@ module.exports.Database.options = {
 ## Connections
 [Connections]: #connections
 
-A default connection is identified in the [Application Configuration], under
-`db`. The default database can be accessed using the `connection()` method on
-a Regent instance:
+A default connection is identified in the [Application Configuration]. The
+default database can be accessed using the `connection()` method on a
+Regent instance:
 
 ```javascript
 // On the default connection: "SELECT * FROM my_table"
