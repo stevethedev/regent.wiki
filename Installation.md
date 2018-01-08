@@ -170,17 +170,19 @@ module.exports.LoggerConfig = {
  |
  */
 module.exports.Database: {
-    // 'PostgreSQL', 'MySQL'
-    driver: 'PostgreSQL',
+    dbName: {
+        // 'PostgreSQL', 'MySQL'
+        driver: 'PostgreSQL',
 
-    // DB Options
-    options: {},
+        // DB Options
+        options: {},
 
-    // Read-specific overrides (if any)
-    read: {},
+        // Read-specific overrides (if any)
+        read: {},
 
-    // Write-specific overrides (if any)
-    write: {},
+        // Write-specific overrides (if any)
+        write: {},
+    },
 };
 ```
 
