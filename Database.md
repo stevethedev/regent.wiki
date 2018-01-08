@@ -59,7 +59,14 @@ system configuration file, under ```Database```.
 
 ```javascript
 module.exports.database = {
-    connection: 'default-connection',
+    // List of named connections available to the application
+    connections: [
+        'some-connection',
+        'other-connection',
+    ],
+
+    // The name of the connection to use by default
+    default: 'default-connection',
 };
 ```
 
