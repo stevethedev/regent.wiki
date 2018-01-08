@@ -241,7 +241,14 @@ module.exports = {
      |
      */
     database: {
-        connection: 'postgres',
+        // List of named connections available to the application
+        connections: [
+            'some-connection',
+            'other-connection',
+        ],
+
+        // The name of the connection to use by default
+        default: 'default-connection',
     },
 
     /*
