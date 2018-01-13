@@ -252,8 +252,8 @@ method should be used.
 [Running an INSERT Statement]: #connections_running-raw-sql-queries_running-an-insert-statement
 
 To execute a SQL ```INSERT``` statement, you may use the ```insert()``` method.
-This method implies a *write* connection, and returns a boolean to indicate
-success or failure.
+This method implies a *write* connection and returns an integer to indicate the
+number of records that were created.
 
 ```javascript
 regent.getDb().insert(
@@ -280,7 +280,7 @@ regent.getDb().update(
 [Running a DELETE Statement]: #connections_running-raw-sql-queries_running-a-delete-statement
 
 To execute a SQL ```DELETE``` statement, you may use the ```delete()``` method.
-This method implies a *write* connection, and returns an integer indicating the
+This method implies a *write* connection and returns an integer indicating the
 number of records removed.
 
 ```javascript
@@ -294,7 +294,7 @@ regent.getDb().delete(
 [Running a SELECT Statement]: #connections_running-raw-sql-queries_running-a-select-statement
 
 To execute a SQL ```SELECT``` statement, you may use the ```select()``` method.
-This method implies a *read* connection, and returns a [Regent Collection] of
+This method implies a *read* connection and returns a [Regent Collection] of
 [Record] objects representing the selected records.
 
 ```javascript
@@ -308,7 +308,8 @@ regent.getDb().select(
 [Running a General Statement]: #connections_running-raw-sql-queries_running-a-general-statement
 
 To execute a generic SQL Statement, you may use the ```statement()``` method.
-This method implies a *write* connection, and returns no value.
+This method implies a *write* connection and returns a Promise that resolves
+to the database.
 
 ```javascript
 regent.getDb().statement('drop table users');
