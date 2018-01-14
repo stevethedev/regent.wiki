@@ -37,7 +37,7 @@ are consuming this project as a dependency (this is the normal use-case) then
 one of these objects is passed into the "start" function:
 
 ```javascript
-const Regent = require('regent');
+const Regent = require('regent-js');
 Regent.start(__dirname, { /* ... * / });
 ```
 
