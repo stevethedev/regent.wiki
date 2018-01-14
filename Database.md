@@ -1,5 +1,3 @@
-[Issue #79](/stevethedev/regent/issues/79)
-
 Modern websites and applications almost always need some kind of database to
 function. Regent recognizes this as a need, and so provides a set of integrated
 database abstraction tools to make handling the database easier.
