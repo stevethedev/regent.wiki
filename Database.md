@@ -204,7 +204,7 @@ with a parameter:
 
 ```javascript
 // On the "postgres" connection: "SELECT * FROM my_table"
-regent.db('postgres').select('select * from my_table');
+regent.getDb('postgres').select('select * from my_table');
 ```
 
 ### Running Raw SQL Queries
