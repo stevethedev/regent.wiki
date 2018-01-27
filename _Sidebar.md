@@ -7,4 +7,6 @@
 1. [Templates](/stevethedev/regent/wiki/Templates)
 1. [Database](/stevethedev/regent/wiki/Database)
     1. [Query Builder](/stevethedev/regent/wiki/Query-Builder)
+1. Security
+    1. [CSRF Protection](/stevethedev/regent/wiki)
 1. [Data Structures](/stevethedev/regent/wiki/Data-Structures)
