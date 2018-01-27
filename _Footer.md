@@ -1,4 +1,3 @@
-# Regent
 [![Build Status][build-status-image]][build-status-url]
 [![Build status][appveyor-status-image]][appveyor-status-url]
 [![Codacy Badge][codacy-image]][codacy-url]
