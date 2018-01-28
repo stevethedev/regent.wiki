@@ -18,10 +18,26 @@ If there is no CSRF Token in the header, then the HTTP POST parameters will be c
 
 ```django
 <form method="POST" action="/me">
-    <!-- These are the same lines -->
-    <input type="hidden" value="{$ csrf_token() $}" />
+    <!-- These two lines have the same result -->
+    <input type="hidden" name="csrf-token" value="{$ csrf_token() $}" />
     {$ csrf_field() $}
 </form>
+```
+
+### JavaScript &amp; AJAX
+
+Since JavaScript is constrained by the [Same-Origin Policy], you can also put the CSRF Token in a ```<meta>``` tag, and attach the token to AJAX requests.
+
+```django
+<head>
+    <!-- These two lines have the same result -->
+    <meta name="csrf-token" content="{$ csrf_token() $}">
+    {$ csrf_meta() $}
+</head>
+```
+
+```javascript
+var csrfToken = document.querySelectorAll('meta[csrf-token]').getAttribute('content');
 ```
 
 ## Middleware Configuration
@@ -40,3 +56,4 @@ class MyCsrfMiddleware extends CsrfMiddleware {
 ```
 
 [Cross-Site Request Forgery]: https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF)
+[Same-Origin Policy]: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
