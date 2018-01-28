@@ -53,4 +53,17 @@ class MyController extends RegentController
 }
 ```
 
+## Template Syntax
+
+In order to prevent conflicts between Nunjucks and a frontend rendering system, such as Vue or Handlebars, the default template tags have been changed.
+
+```html
+{# This is a comment and will not render #}
+{% if conditional %}
+    {$ variable $}{# handled by server #}
+{% else %}
+    {{ handlebarsVariable }}{# handled by frontend library #}
+{% endif %}
+```
+
 [Nunjucks]: https://mozilla.github.io/nunjucks/
