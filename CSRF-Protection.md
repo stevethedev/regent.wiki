@@ -37,7 +37,8 @@ Since JavaScript is constrained by the [Same-Origin Policy], you can also put th
 ```
 
 ```javascript
-var csrfToken = document.querySelectorAll('meta[csrf-token]').getAttribute('content');
+var tokenMeta = document.querySelectorAll('meta[csrf-token]');
+var csrfToken = tokenMeta.getAttribute('content');
 ```
 
 ## Middleware Configuration
