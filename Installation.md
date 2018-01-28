@@ -273,8 +273,8 @@ module.exports = {
         tags: {
             blockStart   : '{%',
             blockEnd     : '%}',
-            variableStart: '{{',
-            variableEnd  : '}}',
+            variableStart: '{$',
+            variableEnd  : '$}',
             commentStart : '{#',
             commentEnd   : '#}',
         },
