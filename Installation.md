@@ -271,12 +271,9 @@ module.exports = {
         watch: false,
         noCache: false,
         tags: {
-            blockStart   : '{%',
-            blockEnd     : '%}',
-            variableStart: '{$',
-            variableEnd  : '$}',
-            commentStart : '{#',
-            commentEnd   : '#}',
+            block   : [ '{%', '%}' ],
+            comment : [ '{#', '#}' ],
+            variable: [ '{$', '$}' ],
         },
     },
 
