@@ -18,9 +18,9 @@ If there is no CSRF Token in the header, then the HTTP POST parameters will be c
 
 ```django
 <form method="POST" action="/me">
-  <!-- These are the same lines -->
-  <input type="hidden" value="{$ csrf_token() $}" />
-  {$ csrf_field() $}
+    <!-- These are the same lines -->
+    <input type="hidden" value="{$ csrf_token() $}" />
+    {$ csrf_field() $}
 </form>
 ```
 
